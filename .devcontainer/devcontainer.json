@@ -1,0 +1,45 @@
+{
+"name": "EthStorage Trusted Setup Dev Env (Yaman-Y4M)",
+"image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+
+"features": {
+"ghcr.io/devcontainers/features/docker-in-docker:2": {
+"version": "latest"
+},
+"ghcr.io/devcontainers/features/node:1": {
+"version": "lts"
+},
+"ghcr.io/devcontainers/features/python:1": {
+"version": "3.11"
+},
+"ghcr.io/devcontainers/features/git:1": {},
+"ghcr.io/devcontainers/features/rust:1": {
+"version": "latest"
+},
+"ghcr.io/devcontainers/features/go:1": {
+"version": "latest"
+}
+},
+
+"customizations": {
+"vscode": {
+"settings": {
+"terminal.integrated.defaultProfile.linux": "bash",
+"editor.formatOnSave": true,
+"files.trimTrailingWhitespace": true
+},
+"extensions": [
+"juanblanco.solidity",
+"tintinweb.solidity-visual-auditor",
+"ms-azuretools.vscode-docker",
+"esbenp.prettier-vscode",
+"rust-lang.rust-analyzer",
+"golang.go"
+]
+}
+},
+
+"postCreateCommand": "sudo apt-get update && sudo apt-get install -y git-lfs curl build-essential libgmp-dev pkg-config openssl && git lfs install && npm install -g hardhat truffle ganache snarkjs && curl -L [https://foundry.paradigm.xyz](https://foundry.paradigm.xyz) | bash && ~/.foundry/bin/foundryup && cargo install circom",
+
+"postStartCommand": "sudo service docker start || true && docker --version && git lfs version || echo 'Docker/LFS not yet available — rebuild container if needed.'"
+}
